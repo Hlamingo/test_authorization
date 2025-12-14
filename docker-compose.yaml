@@ -1,0 +1,10 @@
+version: "3"
+
+services:
+  test_runner:
+    build: .
+    image: pytest_runner
+    container_name: pytest_runner_works
+    volumes:
+      - .:/test_authorization/
+    command: pytest -q --alluredir=allure-results
